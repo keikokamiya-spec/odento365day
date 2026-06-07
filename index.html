@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>おでんと365日。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-bg:        #FAF7F2;
+  --color-text:      #2C2420;
+  --color-accent:    #8B4513;
+  --color-sub:       #D4B896;
+  --font-display:    'Noto Serif JP', serif;
+  --font-body:       'Noto Sans JP', sans-serif;
+  --space-unit:      2rem;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--color-bg); color:var(--color-text); font-family:var(--font-body); line-height:1.8; -webkit-font-smoothing:antialiased; padding-top:56px; }
+h1,h2,h3 { font-family:var(--font-display); font-weight:600; line-height:1.3; }
+section { padding:calc(var(--space-unit)*3) 1.5rem; max-width:960px; margin:0 auto; scroll-margin-top:64px; }
+.accent { color:var(--color-accent); }
+.hero { position:relative; min-height:90vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; overflow:hidden; background:#1d1713; color:#fff; padding:2rem; }
+.hero::after { content:""; position:absolute; inset:0; background:rgba(0,0,0,.38); z-index:1; }
+.hero h1,.hero p { position:relative; z-index:2; }
+.hero h1 { font-size:clamp(2.2rem,6vw,4rem); letter-spacing:.08em; }
+.hero p { font-size:clamp(1rem,2.5vw,1.4rem); margin-top:1rem; letter-spacing:.15em; }
+.hero-slides { position:absolute; inset:0; z-index:0; }
+.hero-slide { position:absolute; inset:0; background-position:center; background-size:cover; opacity:0; transform:scale(1.04); animation:heroFade 36s infinite; }
+.hero-slide:nth-child(2) { animation-delay:6s; }
+.hero-slide:nth-child(3) { animation-delay:12s; }
+.hero-slide:nth-child(4) { animation-delay:18s; }
+.hero-slide:nth-child(5) { animation-delay:24s; }
+.hero-slide:nth-child(6) { animation-delay:30s; }
+@keyframes heroFade {
+  0%, 13% { opacity:1; }
+  17%, 96% { opacity:0; }
+  100% { opacity:1; }
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-slide { animation:none; }
+  .hero-slide:first-child { opacity:1; }
+}
+.concept { text-align:center; }
+.concept h2 { font-size:1.8rem; margin-bottom:var(--space-unit); }
+.concept p { max-width:680px; margin:0 auto; }
+.menu h2 { text-align:center; font-size:1.8rem; margin-bottom:calc(var(--space-unit)*1.5); }
+.menu-lead { text-align:center; max-width:600px; margin:0 auto calc(var(--space-unit)*1.5); font-size:.95rem; }
+.menu-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; max-width:760px; margin:0 auto; }
+.menu-grid img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:4px; display:block; }
+.menu-insta { display:block; width:fit-content; margin:calc(var(--space-unit)*1.5) auto 0; padding:.8rem 2rem; border:1px solid var(--color-accent); color:var(--color-accent); text-decoration:none; border-radius:4px; font-size:.95rem; }
+.menu-insta:hover { background:var(--color-accent); color:#fff; }
+.gallery h2 { text-align:center; font-size:1.8rem; margin-bottom:calc(var(--space-unit)*1.5); }
+.gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:.7rem; }
+.gallery-grid figure { background:#fff; border:1px solid rgba(44,36,32,.12); border-radius:4px; overflow:hidden; min-width:0; }
+.gallery-grid img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; background:#efe7dc; }
+.gallery-grid figcaption { padding:.45rem .55rem; font-size:.72rem; color:#685850; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gallery-carousel-controls { display:none; }
+.story { background:var(--color-accent); color:#fff; }
+.story h2 { font-size:1.6rem; margin-bottom:var(--space-unit); }
+.story.empty { display:none; }
+.commit h2 { text-align:center; font-size:1.8rem; margin-bottom:calc(var(--space-unit)*1.5); }
+.commit-item { display:flex; gap:1.5rem; align-items:flex-start; margin-bottom:calc(var(--space-unit)*1.5); }
+.commit-item:nth-child(even) { flex-direction:row-reverse; }
+.commit-item img { width:40%; max-width:320px; aspect-ratio:4/3; object-fit:cover; border-radius:4px; flex-shrink:0; }
+.commit-item .txt { flex:1; }
+.commit-item .num { font-family:var(--font-display); font-size:2rem; color:var(--color-sub); line-height:1; }
+.commit-item h3 { font-size:1.3rem; margin:.3rem 0 .6rem; }
+.commit.empty { display:none; }
+@media (max-width:700px){
+  .commit-item,.commit-item:nth-child(even){ flex-direction:column; }
+  .commit-item img{ width:100%; max-width:none; }
+  .gallery-frame { max-width:420px; margin:0 auto; }
+  .gallery-grid { display:block; }
+  .gallery-grid figure { display:none; }
+  .gallery-grid figure.is-active { display:block; }
+  .gallery-grid img { aspect-ratio:4/3; }
+  .gallery-grid figcaption { display:none; }
+  .gallery-carousel-controls { display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:.8rem; }
+  .gallery-arrow { width:42px; height:42px; border:1px solid var(--color-accent); border-radius:50%; background:transparent; color:var(--color-accent); font-size:1.6rem; line-height:1; cursor:pointer; }
+  .gallery-counter { min-width:4.8rem; text-align:center; color:var(--color-accent); font-family:var(--font-display); font-size:1.05rem; }
+}
+.access h2 { text-align:center; font-size:1.8rem; margin-bottom:var(--space-unit); }
+.info-table { max-width:560px; margin:0 auto; border-collapse:collapse; width:100%; }
+.info-table th,.info-table td { padding:.8rem .5rem; border-bottom:1px solid var(--color-sub); text-align:left; vertical-align:top; }
+.info-table th { width:30%; color:var(--color-accent); font-weight:600; }
+.map-frame { max-width:760px; margin:calc(var(--space-unit)*1.5) auto 0; aspect-ratio:4/3; border-radius:4px; overflow:hidden; }
+.map-frame iframe { width:100%; height:100%; border:0; display:block; }
+.nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; justify-content:space-between; align-items:center; padding:.8rem 1.5rem; background:var(--color-bg); box-shadow:0 1px 6px rgba(0,0,0,.08); }
+.nav .brand { font-family:var(--font-display); font-weight:600; color:var(--color-accent); font-size:1.1rem; text-decoration:none; }
+.nav ul { list-style:none; display:flex; gap:1.4rem; }
+.nav a.link { color:var(--color-text); text-decoration:none; font-size:.95rem; }
+.nav a.link:hover { color:var(--color-accent); }
+.nav-toggle { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; }
+.nav-toggle span { width:24px; height:2px; background:var(--color-text); display:block; transition:.3s; }
+@media (max-width:700px){
+  .nav-toggle { display:flex; }
+  .nav ul { position:fixed; top:0; right:0; bottom:0; width:70%; max-width:320px; flex-direction:column; gap:0; background:var(--color-bg); box-shadow:-4px 0 16px rgba(0,0,0,.18); padding-top:64px; transform:translateX(100%); transition:transform .3s ease; z-index:150; }
+  .nav ul.open { transform:translateX(0); }
+  .nav ul li { border-bottom:1px solid var(--color-sub); }
+  .nav ul li:first-child { border-top:1px solid var(--color-sub); }
+  .nav ul a.link { display:block; padding:1rem 1.5rem; }
+  .nav-overlay { position:fixed; inset:0; background:rgba(0,0,0,.4); opacity:0; visibility:hidden; transition:opacity .3s ease; z-index:140; }
+  .nav-overlay.open { opacity:1; visibility:visible; }
+  .nav-toggle.active { position:fixed; top:.7rem; right:1.1rem; z-index:180; width:44px; height:44px; align-items:center; justify-content:center; }
+  .nav-toggle.active span { background:var(--color-text); }
+  .nav-toggle.active span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .nav-toggle.active span:nth-child(2){ opacity:0; }
+  .nav-toggle.active span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+}
+@media (max-width:700px){
+  section { padding:calc(var(--space-unit)*2) 1.2rem; }
+  .hero { min-height:80vh; }
+  .hero h1 { font-size:2rem; }
+  .hero p { font-size:1rem; }
+  .concept h2,.menu h2,.gallery h2,.commit h2,.access h2 { font-size:1.5rem; }
+  .menu-grid { gap:.4rem; }
+  .info-table th,.info-table td { display:block; width:100%; padding:.3rem 0; }
+  .info-table th { border:none; padding-top:.8rem; }
+  .info-table td { padding-bottom:.6rem; border-bottom:1px solid var(--color-sub); }
+  .tel-link { font-size:1.15rem; color:var(--color-accent); text-decoration:underline; }
+}
+.mobile-bar { display:none; }
+@media (max-width:700px){
+  .mobile-bar { display:flex; position:fixed; bottom:0; left:0; right:0; z-index:200; box-shadow:0 -2px 10px rgba(0,0,0,.15); }
+  .mobile-bar a { flex:1; text-align:center; padding:.9rem 0; text-decoration:none; font-size:1rem; font-weight:600; }
+  .mobile-bar .tel { background:var(--color-bg); color:var(--color-accent); }
+  body { padding-bottom:60px; }
+}
+footer { background:var(--color-text); color:var(--color-bg); text-align:center; padding:2.5rem 1.5rem; }
+footer .sns a { color:var(--color-bg); margin:0 .6rem; text-decoration:none; border-bottom:1px solid; }
+footer .cta { display:inline-block; margin-top:1.2rem; padding:.8rem 2rem; background:var(--color-accent); color:#fff; text-decoration:none; border-radius:4px; }
+</style>
+</head>
+<body>
+
+<!-- ナビ（スマホでは右からパネル） -->
+<nav class="nav">
+  <!-- ロゴ画像なし：テキストのみ -->
+  <a href="#top" class="brand">おでんと365日。</a>
+  <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="navlinks">
+    <span></span><span></span><span></span>
+  </button>
+  <ul id="navlinks">
+    <li><a class="link" href="#concept">コンセプト</a></li>
+    <li><a class="link" href="#menu">メニュー</a></li>
+    <li><a class="link" href="#gallery">写真</a></li>
+    <li><a class="link" href="#access">アクセス</a></li>
+  </ul>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- ① ファーストビュー -->
+<header class="hero" id="top">
+  <div class="hero-slides" aria-hidden="true">
+    <span class="hero-slide" style="background-image:url('images/gallery/015_4rti_c41ee5bc.jpg')"></span>
+    <span class="hero-slide" style="background-image:url('images/gallery/021_9x20_d2255046.jpg')"></span>
+    <span class="hero-slide" style="background-image:url('images/gallery/031_n56g_cc13238c.jpg')"></span>
+    <span class="hero-slide" style="background-image:url('images/gallery/033_5h83_e761acd3.jpg')"></span>
+    <span class="hero-slide" style="background-image:url('images/gallery/037_8fhs_5c1f532b.jpg')"></span>
+    <span class="hero-slide" style="background-image:url('images/gallery/041_r5yk_3fc81d49.jpg')"></span>
+  </div>
+  <h1>おでんと365日。</h1>
+  <p>365日、あなたのそばで。</p>
+</header>
+
+<!-- ② コンセプト（空欄のため下書き挿入） -->
+<section class="concept" id="concept">
+  <h2>Concept</h2>
+  <p>365日通いたくなる、おでんと酒の夜。阪急総持寺駅から徒歩10秒、ほっこりと温まる一皿と一杯をご用意してお待ちしています。</p>
+</section>
+
+<!-- ③ メニュー（写真3枚＋インスタ誘導） -->
+<section class="menu" id="menu">
+  <h2>Menu</h2>
+  <p class="menu-lead">おすすめの一品をご紹介します。最新のメニューはInstagramで。</p>
+  <div class="menu-grid">
+    <img src="images/gallery/025_apgq_21b6371c.jpg" alt="創作おでん">
+    <img src="images/gallery/027_ix2u_b7e3587a.jpg" alt="鶏串おでん">
+    <img src="images/gallery/029_3r7e_48edeeac.jpg" alt="定番おでん">
+  </div>
+  <a class="menu-insta" href="https://www.instagram.com/oden_365days/">メニューをInstagramで見る</a>
+</section>
+
+<!-- 保存した画像を反映した写真一覧 -->
+<section class="gallery" id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery-frame">
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <div class="gallery-carousel-controls" aria-label="写真ギャラリー操作">
+      <button class="gallery-arrow" id="galleryPrev" type="button" aria-label="前の写真へ">‹</button>
+      <div class="gallery-counter" id="galleryCounter" aria-live="polite">1 / 18</div>
+      <button class="gallery-arrow" id="galleryNext" type="button" aria-label="次の写真へ">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ④ 沿革（空欄のため非表示） -->
+<section class="story empty">
+  <h2>Story</h2>
+  <p></p>
+</section>
+
+<!-- ④-2 こだわり（データなしのため非表示） -->
+<section class="commit empty" id="commit">
+  <h2>Commitment</h2>
+</section>
+
+<!-- ⑤ アクセス -->
+<section class="access" id="access">
+  <h2>Access</h2>
+  <table class="info-table">
+    <tr><th>住所</th><td>大阪府茨木市中総持寺町10-10 ノアビル 102</td></tr>
+    <tr><th>電話</th><td><a class="tel-link" href="tel:072-657-8212">072-657-8212</a></td></tr>
+    <tr><th>営業時間</th><td>17:00〜23:00（L.O. 料理22:00 / ドリンク22:30）</td></tr>
+    <tr><th>定休日</th><td>水曜日</td></tr>
+    <tr><th>アクセス</th><td>阪急京都線「総持寺駅」東出口 徒歩10秒（駅から約31m）</td></tr>
+  </table>
+  <div class="map-frame">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3275.1732393193283!2d135.5822739757501!3d34.82673657287517!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6000e3bdc129ec7f%3A0xbfb7496f5640d85f!2z44GK44Gn44KT44GoMzY15pel44CC!5e0!3m2!1sja!2sjp!4v1780870747735!5m2!1sja!2sjp" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<!-- ⑥ フッター（ロゴ画像なし：footer-logo div 削除） -->
+<footer>
+  <div class="sns">
+    <a href="https://www.instagram.com/oden_365days/">Instagram</a>
+  </div>
+  <p style="margin-top:1.5rem; font-size:.8rem;">© おでんと365日。</p>
+</footer>
+
+<!-- 画面下の固定バー（スマホのみ）
+     ネット予約URLなし → .reserve 削除、電話のみ幅いっぱい -->
+<div class="mobile-bar">
+  <a class="tel" href="tel:072-657-8212">電話する</a>
+</div>
+
+<script>
+(function(){
+  var toggle  = document.getElementById('navToggle');
+  var panel   = document.getElementById('navlinks');
+  var overlay = document.getElementById('navOverlay');
+  if(!toggle || !panel || !overlay){ return; }
+  function open(){ panel.classList.add('open'); overlay.classList.add('open'); toggle.classList.add('active'); toggle.setAttribute('aria-expanded','true'); toggle.setAttribute('aria-label','メニューを閉じる'); }
+  function close(){ panel.classList.remove('open'); overlay.classList.remove('open'); toggle.classList.remove('active'); toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-label','メニューを開く'); }
+  toggle.addEventListener('click', function(){ panel.classList.contains('open') ? close() : open(); });
+  overlay.addEventListener('click', close);
+  var links = panel.querySelectorAll('a');
+  for(var i=0;i<links.length;i++){ links[i].addEventListener('click', close); }
+})();
+
+(function(){
+  var grid = document.getElementById('galleryGrid');
+  if(!grid){ return; }
+  var counter = document.getElementById('galleryCounter');
+  var prev = document.getElementById('galleryPrev');
+  var next = document.getElementById('galleryNext');
+  var current = 0;
+  var figures = [];
+  var touchStartX = 0;
+  var images = [
+    '017_dt34_1f5cb49b.jpg',
+    '019_pd6r_8b14a293.jpg',
+    '021_9x20_d2255046.jpg',
+    '023_fw3k_ba14b792.jpg',
+    '025_apgq_21b6371c.jpg',
+    '027_ix2u_b7e3587a.jpg',
+    '029_3r7e_48edeeac.jpg',
+    '031_n56g_cc13238c.jpg',
+    '033_5h83_e761acd3.jpg',
+    '035_j6he_aade6649.jpg',
+    '037_8fhs_5c1f532b.jpg',
+    '039_5a2p_4b4df5be.jpg',
+    '041_r5yk_3fc81d49.jpg',
+    '043_io00_98f42f9b.jpg',
+    '045_a1cr_b74946b6.jpg',
+    '047_n268_1f54f96d.jpg',
+    '049_94hb_7fae359d.jpg',
+    '051_a8rb_ba0aa7e8.png'
+  ];
+  images.forEach(function(file){
+    var figure = document.createElement('figure');
+    var img = document.createElement('img');
+    var caption = document.createElement('figcaption');
+    img.src = 'images/gallery/' + file;
+    img.alt = file.replace(/^[0-9]+_/, '').replace(/_[a-f0-9]{8}(?=\.)/, '').replace(/[-_]/g, ' ');
+    img.loading = 'lazy';
+    caption.textContent = file;
+    figure.appendChild(img);
+    figure.appendChild(caption);
+    grid.appendChild(figure);
+    figures.push(figure);
+  });
+
+  function show(index){
+    current = (index + figures.length) % figures.length;
+    for(var i=0;i<figures.length;i++){
+      figures[i].classList.toggle('is-active', i === current);
+    }
+    if(counter){ counter.textContent = (current + 1) + ' / ' + figures.length; }
+  }
+
+  if(prev){ prev.addEventListener('click', function(){ show(current - 1); }); }
+  if(next){ next.addEventListener('click', function(){ show(current + 1); }); }
+  grid.addEventListener('touchstart', function(event){
+    touchStartX = event.changedTouches[0].clientX;
+  }, { passive:true });
+  grid.addEventListener('touchend', function(event){
+    var diff = event.changedTouches[0].clientX - touchStartX;
+    if(Math.abs(diff) < 40){ return; }
+    show(current + (diff < 0 ? 1 : -1));
+  }, { passive:true });
+  show(0);
+})();
+</script>
+
+</body>
+</html>
